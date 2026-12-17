@@ -9,7 +9,6 @@ function JwtGenerator(user) {
             email: email
         }
     }
-    console.log(process.env.jwtSecret)
     return jwt.sign(payload, process.env.jwtSecret, { expiresIn: "1h" })
 }
 

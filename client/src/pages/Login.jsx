@@ -28,7 +28,7 @@ function Login() {
 
   const login = async (values) => {
     try {
-      const result = await axios.post("http://localhost:5000/user/login", values)
+      const result = await axios.post("/user/login", values)
       return result.data
     } catch (error) {
       console.log(error)

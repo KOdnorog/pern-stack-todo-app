@@ -38,7 +38,7 @@ function Todos() {
 
     const getTodos = async () => {
         try {
-            const result = await axios.get(`http://localhost:5000/todo/user/${user.userId}`)
+            const result = await axios.get(`/todo/user/${user.userId}`)
             setTodos(result.data)
         } catch (error) {
             console.log(error.message)
@@ -48,7 +48,7 @@ function Todos() {
         const token = localStorage.getItem("token")
         try {
             if (token) {
-                await axios.delete(`http://localhost:5000/todo/delete/${id}`, {
+                await axios.delete(`/todo/delete/${id}`, {
                     headers: {
                         'jwt_token': token
                     }
@@ -70,7 +70,7 @@ function Todos() {
 
     const addTodo = async (description, token) => {
         try {
-            await axios.post("http://localhost:5000/todo/add", description, {
+            await axios.post("/todo/add", description, {
                 headers: {
                     'jwt_token': token
                 }

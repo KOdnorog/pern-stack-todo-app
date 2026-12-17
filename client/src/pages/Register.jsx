@@ -31,7 +31,7 @@ function Register() {
 
     const register = async (values) => {
         try {
-            const result = await axios.post("http://localhost:5000/user/register", values)
+            const result = await axios.post("/user/register", values)
             return result.data
         } catch (error) {
 

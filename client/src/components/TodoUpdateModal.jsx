@@ -25,7 +25,7 @@ function TodoUpdateModal(props) {
     const updateTodo = async (values,token) => {
         console.log(values)
         try {
-            await axios.post("http://localhost:5000/todo/update", values,{
+            await axios.post("/todo/update", values,{
                 headers:{
                     'jwt_token':token
                 }})
